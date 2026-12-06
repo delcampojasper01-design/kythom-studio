@@ -188,7 +188,7 @@
 
     const bannerImg = document.createElement('img');
     bannerImg.id = 'welcome-banner';
-    bannerImg.src = 'welcome page 1.jpg';
+    bannerImg.src = 'banner5 insteadddd.jpg';
     bannerImg.alt = 'kythom-studio banner';
     bannerWrap.appendChild(bannerImg);
 
