@@ -209,23 +209,6 @@
     text-align: left;
     color: #c0ccda;
   }
-.input_replaced {
-  display: none;
-}
-.checkbox_tick_positive {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 1px solid #3C4858;
-  border-radius: 3px;
-  vertical-align: middle;
-  margin-right: 8px;
-  cursor: pointer;
-}
-.input_replaced:checked + .checkbox_tick_positive {
-  background-color: #0092ff;
-  border-color: #0092ff;
-}
 
 
   #sib-container a {
@@ -510,4 +493,23 @@ footer a {
 }
 footer a:hover {
   color: #9b000c;
+}
+/* BREVO CHECKBOX FIX */
+#sib-form .entry__choice {
+  padding-left: 0 !important;
+  text-indent: 0 !important;
+}
+#sib-form .input_replaced {
+  opacity: 0 !important;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  pointer-events: none;
+}
+#sib-form .input_replaced:checked + .checkbox_tick_positive {
+  background-color: #13ce66 !important;
+  border-color: #13ce66 !important;
+}
+#sib-form .input_replaced:checked + .checkbox_tick_positive::before {
+  display: block !important;
 }
