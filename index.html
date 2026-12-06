@@ -14,6 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+ <link rel="preload" as="image" href="banner5 insteadddd.jpg">
+<link rel="preload" as="image" href="white logo.png">
+<link rel="preload" as="image" href="Untitled-4.png">
 
 <link rel="stylesheet" href="style.css?v=3">
 
@@ -47,7 +50,7 @@ As a trans guy myself, I have experienced firsthand the struggle of finding clot
       
       <!-- 1. TOP BANNER (600x300 / 2:1 Ratio) -->
       <div class="photo-card banner-card reveal">
-        <img src="banner5 insteadddd.jpg" alt="Fabric detail">
+        <img src="banner5 insteadddd.jpg" alt="Fabric detail" loading="lazy">
         <div class="photo-caption">KYTHE + FREEDOM</div>
       </div>
 
@@ -60,11 +63,7 @@ As a trans guy myself, I have experienced firsthand the struggle of finding clot
         </p>
       </div>
 
-      <!-- 3. BOTTOM PORTRAIT (600x700 / 6:7 Ratio) -->
-      <div class="photo-card portrait-card reveal">
-        <img src="pic1 instead.jpg" alt="profile picture founder of KYTHOM">
-        <div class="photo-caption">LOVE YOURSELF <3</div>
-      </div>
+     
 
     </section>
 
@@ -418,13 +417,20 @@ Born from lived experience, kythom-studio™ creates the solution, structured es
     const siteHeader = document.querySelector('header');
     const logoTitle = document.querySelector('.logo');
 
-    if (siteHeader) {
+     if (siteHeader) {
+      let ticking = false;
       window.addEventListener('scroll', () => {
-        // Gradually progresses from 0 to 1 over the first 160 pixels of scrolling
-        const progress = Math.min(Math.max(window.scrollY / 300, 0), 1);
-        siteHeader.style.setProperty('--scroll', progress);
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const progress = Math.min(Math.max(window.scrollY / 300, 0), 1);
+            siteHeader.style.setProperty('--scroll', progress);
+            ticking = false;
+          });
+          ticking = true;
+        }
       }, { passive: true });
     }
+
 
     if (logoTitle) {
       logoTitle.addEventListener('click', () => {
