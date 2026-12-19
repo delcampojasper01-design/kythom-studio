@@ -33,8 +33,71 @@
     </header>
 
 
-    <!-- MAIN PHOTO (Replace 'hero.jpg' with your actual image file name) -->
-    <img src="square5 instead.jpg" alt="KYTHOM Studio Aesthetic" class="hero-image">
+        <!-- TECHNICAL ROADMAP (REPLACES HERO IMAGE) -->
+    <section class="roadmap" aria-label="Brand Roadmap">
+      <div class="issue-tag">KYTHOM-STUDIO™ PROGRESS</div>
+      <h1>TECHNICAL ROADMAP</h1>
+      <p class="roadmap-intro">TAP ANY PHASE TO INSPECT STUDIO PROGRESS.</p>
+
+      <div class="roadmap-list">
+        <!-- 01: CONCEPTING PHASE -->
+        <div class="roadmap-item is-done">
+          <button class="roadmap-trigger" type="button" aria-expanded="false">
+            <span class="roadmap-code">01</span>
+            <span class="roadmap-title">CONCEPTING PHASE</span>
+            <span class="roadmap-status">DONE</span>
+          </button>
+          <div class="roadmap-panel">
+            <p>Creating the brand concept from scratch, defining the name, designing the logo, coding this website, and launching our community Discord server.</p>
+          </div>
+        </div>
+
+        <!-- 02: PRODUCT DEVELOPMENT (ACTIVE) -->
+        <div class="roadmap-item is-active is-open">
+          <button class="roadmap-trigger" type="button" aria-expanded="true">
+            <span class="roadmap-code">02</span>
+            <span class="roadmap-title">PRODUCT DEVELOPMENT</span>
+            <span class="roadmap-status">IN PROGRESS</span>
+          </button>
+          <div class="roadmap-panel">
+            <p>Identifying real fit and dysphoria problems, engineering solutions, gathering transmasculine measurements, and developing 3D and physical prototypes.</p>
+            <div class="roadmap-bar-wrap">
+              <div class="roadmap-bar-label">
+                <span>PHASE 02 PROGRESS</span>
+                <span>10%</span>
+              </div>
+              <div class="roadmap-bar"><div class="roadmap-bar-fill" style="width: 10%;"></div></div>
+            </div>
+            <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="roadmap-cta">JOIN THE DISCORD STUDIO →</a>
+          </div>
+        </div>
+
+        <!-- 03: SALE PREPARATION -->
+        <div class="roadmap-item">
+          <button class="roadmap-trigger" type="button" aria-expanded="false">
+            <span class="roadmap-code">03</span>
+            <span class="roadmap-title">SALE PREPARATION</span>
+            <span class="roadmap-status">UPCOMING</span>
+          </button>
+          <div class="roadmap-panel">
+            <p>Selecting the right ethical manufacturer, building out the full webshop, and growing our community and waiting list ahead of launch.</p>
+          </div>
+        </div>
+
+        <!-- 04: SELLING FIRST DROP -->
+        <div class="roadmap-item">
+          <button class="roadmap-trigger" type="button" aria-expanded="false">
+            <span class="roadmap-code">04</span>
+            <span class="roadmap-title">SELLING FIRST DROP</span>
+            <span class="roadmap-status">LOCKED</span>
+          </button>
+          <div class="roadmap-panel">
+            <p>Releasing our debut collection. E-mail waiting list members get first access when Drop 001 goes live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- TOP MANIFESTO (JUSTIFIED) -->
     <section class="manifesto reveal">
@@ -436,6 +499,23 @@ Born from lived experience, kythom-studio™ creates the solution, structured es
       });
     }
 
+    // 4. Interactive Technical Roadmap accordion
+    const roadmapItems = document.querySelectorAll('.roadmap-item');
+    roadmapItems.forEach(item => {
+      const trigger = item.querySelector('.roadmap-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', () => {
+        const isAlreadyOpen = item.classList.contains('is-open');
+        roadmapItems.forEach(other => {
+          other.classList.remove('is-open');
+          other.querySelector('.roadmap-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isAlreadyOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
 
     
 

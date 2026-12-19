@@ -513,3 +513,190 @@ footer a:hover {
 #sib-form .input_replaced:checked + .checkbox_tick_positive::before {
   display: block !important;
 }
+/* =========================================
+   5. TECHNICAL ROADMAP (TOP HERO REPLACEMENT)
+   ========================================= */
+.roadmap {
+  max-width: 540px;
+  margin: 0 auto 110px auto;
+  text-align: left;
+}
+
+.roadmap h1 {
+  font-size: 1.6rem;
+  font-weight: bolder;
+  text-transform: uppercase;
+  color: #9b000c;
+  margin-bottom: 6px;
+}
+
+.roadmap-intro {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  color: #797978;
+  margin-bottom: 22px;
+}
+
+.roadmap-list {
+  border-top: 2px solid #000000;
+}
+
+.roadmap-item {
+  border-bottom: 1.5px solid #000000;
+}
+
+.roadmap-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+  color: #000000;
+  -webkit-tap-highlight-color: rgba(155, 0, 12, 0.12);
+}
+
+/* Default circle for upcoming stages (03, 04): solid black */
+.roadmap-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Completed stage (01 with class="is-done"): light grey */
+.roadmap-item.is-done .roadmap-code {
+  border-color: #b5b5b2;
+  color: #9e9e99;
+}
+
+/* Current active stage (02): solid red circle with black number */
+.roadmap-item.is-active .roadmap-code,
+.roadmap-item.is-active.is-open .roadmap-code {
+  background-color: #9b000c;
+  border-color: #9b000c;
+  color: #ffffff !important;
+}
+
+
+
+.roadmap-item.is-active .roadmap-code,
+.roadmap-item.is-open .roadmap-code {
+  color: #9b000c;
+}
+
+.roadmap-title {
+  flex: 1;
+  font-size: 0.92rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.roadmap-status {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.68rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  padding: 3px 7px;
+  border: 1px solid #797978;
+  color: #797978;
+  flex-shrink: 0;
+}
+
+.roadmap-item.is-done .roadmap-status {
+  border-color: #000000;
+  color: #000000;
+}
+
+.roadmap-item.is-active .roadmap-status {
+  background-color: #9b000c;
+  border-color: #9b000c;
+  color: #ffffff;
+}
+
+.roadmap-panel {
+  display: none;
+  padding: 0 6px 18px 34px;
+}
+
+.roadmap-item.is-open .roadmap-panel {
+  display: block;
+}
+
+.roadmap-panel p {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #000000;
+}
+
+.roadmap-bar-wrap {
+  margin-top: 14px;
+}
+
+.roadmap-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  color: #9b000c;
+  margin-bottom: 5px;
+}
+
+.roadmap-bar {
+  width: 100%;
+  height: 6px;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+}
+
+.roadmap-bar-fill {
+  height: 100%;
+  background-color: #9b000c;
+}
+
+.roadmap-cta {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  color: #9b000c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .roadmap {
+    margin-bottom: 150px;
+  }
+  .roadmap h1 {
+    font-size: 1.8rem;
+  }
+  .roadmap-title {
+    font-size: 0.84rem;
+  }
+  .roadmap-panel {
+    padding-left: 6px;
+  }
+}
