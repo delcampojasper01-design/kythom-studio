@@ -57,17 +57,16 @@
       padding: 12px 0;
     }
 
-      #welcome-banner {
+    #welcome-banner {
       max-width: 100%;
       max-height: 100%;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
-      border-top: 1px solid #9b000c;    /* Crisp line along the top edge of the banner */
-      border-bottom: 1px solid #9b000c; /* Crisp line along the bottom edge of the banner */
+      border-top: 1px solid #9b000c;
+      border-bottom: 1px solid #9b000c;
     }
-
 
     .kythom-bottom-group {
       display: flex;
@@ -138,12 +137,29 @@
 
     .kythom-footer {
       position: absolute;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      font-size: 9px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #9b000c;
+      z-index: 2;
+    }
+
+    .kythom-footer a {
+      display: inline-block;
+      padding: 12px 20px;
+      color: #9b000c;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(155, 0, 12, 0.15);
+      transition: opacity 0.2s ease;
+    }
+
+    .kythom-footer a:hover,
+    .kythom-footer a:active {
+      opacity: 0.65;
     }
 
     @media (max-width: 768px) {
@@ -166,11 +182,15 @@
         font-size: 9px;
         margin-top: 14px;
       }
+      .kythom-footer {
+        font-size: 11px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+      }
     }
   `;
   document.head.appendChild(style);
 
-  // 2. Build the welcome overlay (works whether DOM is still loading or already loaded)
+  // 2. Build the welcome overlay
   function initWelcome() {
     if (document.getElementById('welcome-cover')) return;
 
@@ -231,7 +251,13 @@
 
     const footer = document.createElement('div');
     footer.className = 'kythom-footer';
-    footer.textContent = 'SCALE 1:1';
+
+    const discordLink = document.createElement('a');
+    discordLink.href = 'https://discord.gg/5FSH6q6DTu';
+    discordLink.target = '_blank';
+    discordLink.rel = 'noopener noreferrer';
+    discordLink.textContent = 'DISCORD';
+    footer.appendChild(discordLink);
 
     cover.appendChild(header);
     cover.appendChild(bannerWrap);
